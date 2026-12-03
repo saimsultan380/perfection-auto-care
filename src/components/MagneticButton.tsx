@@ -5,6 +5,7 @@ import React, { useRef, useState } from "react";
 interface MagneticButtonProps {
   children: React.ReactNode;
   className?: string;
+  wrapperClassName?: string;
   href?: string;
   onClick?: () => void;
   type?: "button" | "submit";
@@ -21,6 +22,7 @@ interface MagneticButtonProps {
 export function MagneticButton({
   children,
   className = "",
+  wrapperClassName = "",
   href,
   onClick,
   type = "button",
@@ -69,7 +71,7 @@ export function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={style}
-      className="inline-flex"
+      className={`inline-flex ${wrapperClassName}`}
     >
       {href ? (
         <a

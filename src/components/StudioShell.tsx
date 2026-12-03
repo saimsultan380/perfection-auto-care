@@ -17,6 +17,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import {
   BookingModal,
+  FloatingWhatsApp,
   MobileActionBar,
   ServiceModal,
 } from "@/components/Modals";
@@ -75,6 +76,7 @@ export function StudioShell() {
       </main>
 
       <Footer />
+      <FloatingWhatsApp />
       <MobileActionBar />
 
       <ServiceModal

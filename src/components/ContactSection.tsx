@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { siteContent } from "@/content/site";
 import { MagneticButton } from "@/components/MagneticButton";
+import { buildWhatsAppAppointmentUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 import {
   ArrowUpRightIcon,
   ClockIcon,
@@ -18,20 +19,19 @@ export function ContactSection() {
   const [service, setService] = useState<string>(
     siteContent.contactSection.formServiceOptions[0]
   );
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const lines = [
-      "Hello Perfection Auto Care (PAC), I would like to book an appointment:",
-      `• Name: ${name.trim() || "Not specified"}`,
-      `• Phone: ${phone.trim() || "Not specified"}`,
-      `• Vehicle: ${carModel.trim() || "Not specified"}`,
-      `• Service: ${service}`,
-    ];
-    const url = `https://wa.me/${siteContent.brand.whatsappNumber}?text=${encodeURIComponent(
-      lines.join("\n")
-    )}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    const url = buildWhatsAppAppointmentUrl({
+      name,
+      phone,
+      carModel,
+      service,
+    });
+    openWhatsAppUrl(url);
+    setSubmitted(true);
+    window.setTimeout(() => setSubmitted(false), 4000);
   };
 
   return (
@@ -151,11 +151,20 @@ export function ContactSection() {
               <div className="pt-2">
                 <MagneticButton
                   type="submit"
+                  wrapperClassName="w-full"
                   className="studio-btn-primary flex min-h-[50px] w-full items-center justify-center gap-2.5 bg-[var(--accent)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] cursor-pointer"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Open WhatsApp with Details</span>
                 </MagneticButton>
+                {submitted && (
+                  <p
+                    role="status"
+                    className="mt-2.5 text-xs font-medium text-[var(--accent)]"
+                  >
+                    Opening WhatsApp with your selected details ({service})...
+                  </p>
+                )}
               </div>
             </form>
           </div>

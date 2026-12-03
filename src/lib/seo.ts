@@ -9,7 +9,7 @@ const rawOrigin =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : "https://perfectionautocare.pk");
+      : "https://perfectionautocares.com");
 
 export const SITE_ORIGIN = rawOrigin
   .replace(/^http:\/\//i, "https://")

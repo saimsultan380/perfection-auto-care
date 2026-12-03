@@ -3,11 +3,13 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { siteContent, type ServiceItem } from "@/content/site";
+import { buildWhatsAppAppointmentUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 import {
   CheckIcon,
   CloseIcon,
   PhoneIcon,
   WhatsAppIcon,
+  WhatsAppOfficialIcon,
 } from "@/components/Icons";
 
 interface ServiceModalProps {
@@ -126,15 +128,26 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
+  defaultService?: string;
 }
 
-export function BookingModal({ isOpen, onClose }: BookingModalProps) {
+export function BookingModal({
+  isOpen,
+  onClose,
+  defaultService,
+}: BookingModalProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [carModel, setCarModel] = useState("");
   const [service, setService] = useState<string>(
-    siteContent.contactSection.formServiceOptions[0]
+    defaultService || siteContent.contactSection.formServiceOptions[0]
   );
+
+  useEffect(() => {
+    if (defaultService) {
+      setService(defaultService);
+    }
+  }, [defaultService]);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -156,20 +169,13 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const lines = [
-      "Hello Perfection Auto Care (PAC), I would like to schedule a visit:",
-      `• Name: ${name.trim() || "Not specified"}`,
-      `• Phone: ${phone.trim() || "Not specified"}`,
-      `• Vehicle: ${carModel.trim() || "Not specified"}`,
-      `• Service: ${service}`,
-    ];
-    window.open(
-      `https://wa.me/${siteContent.brand.whatsappNumber}?text=${encodeURIComponent(
-        lines.join("\n")
-      )}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    const url = buildWhatsAppAppointmentUrl({
+      name,
+      phone,
+      carModel,
+      service,
+    });
+    openWhatsAppUrl(url);
     onClose();
   };
 
@@ -321,9 +327,27 @@ export function MobileActionBar() {
         rel="noopener noreferrer"
         className="flex min-h-[52px] items-center justify-center gap-2 bg-[var(--accent)] text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-ink)]"
       >
-        <WhatsAppIcon className="h-4 w-4" />
+        <WhatsAppOfficialIcon className="h-4 w-4" />
         <span>WhatsApp</span>
       </a>
     </div>
+  );
+}
+
+/**
+ * Floating official WhatsApp button for quick studio contact on desktop/tablet.
+ */
+export function FloatingWhatsApp() {
+  return (
+    <a
+      href={siteContent.brand.whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Chat with ${siteContent.brand.name} on WhatsApp`}
+      title={`WhatsApp ${siteContent.brand.phoneDisplay}`}
+      className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-[#25D366] text-white shadow-[0_12px_28px_-6px_rgba(37,211,102,0.55)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#20bd5a] active:scale-95 md:inline-flex"
+    >
+      <WhatsAppOfficialIcon className="h-7 w-7" />
+    </a>
   );
 }
