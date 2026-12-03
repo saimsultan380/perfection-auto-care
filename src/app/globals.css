@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   PERFECTION AUTO CARE (PAC) — DESIGN SYSTEM & THEME TOKENS
+   Concept: "the finish" — standing inside a clean studio bay under
+   controlled overhead lighting, inspecting flawless paintwork.
+
+   Palette sampled strictly from /public/brand/pac-logo-*.png and #04060d:
+   - Deep navy-black base: #04060d
+   - Logo chrome neutrals: #f0f3f5, #a5b0b8, #6c7780
+   - Logo cyan accent:     #00d4e6 (dark theme) / #006e7d (light theme)
+   ========================================================================== */
+
+@theme inline {
+  --font-display: var(--font-clash-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --bg-primary: #04060d;
+  --bg-elevated: #080e19;
+  --bg-surface: #0c1424;
+  --bg-surface-hover: #111c32;
+  --bg-header: rgba(4, 6, 13, 0.88);
+
+  /* Typography */
+  --text-primary: #f0f3f5;
+  --text-secondary: #b0bbc2;
+  --text-muted: #7b8893;
+
+  /* Brand accent (sampled from PAC logo cyan) */
+  --accent: #00d4e6;
+  --accent-hover: #3ce6f5;
+  --accent-ink: #04060d;
+  --accent-subtle: rgba(0, 212, 230, 0.12);
+
+  /* Crisp tactile borders for cards, panels, and buttons */
+  --border-subtle: rgba(216, 224, 224, 0.18);
+  --border-card: rgba(216, 224, 224, 0.22);
+  --border-btn: rgba(216, 224, 224, 0.28);
+  --border-strong: rgba(0, 212, 230, 0.55);
+  --border-hairline: rgba(216, 224, 224, 0.12);
+
+  /* Photography & panel depth */
+  --media-scrim: rgba(4, 6, 13, 0.62);
+  --media-bg: #070b14;
+  --panel-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --btn-shadow: 0 10px 24px -10px rgba(0, 212, 230, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --focus-ring: #00d4e6;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Pure white studio floor with crisp slate-tinted elevation */
+  --bg-primary: #ffffff;
+  --bg-elevated: #f6f8fa;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f0f4f7;
+  --bg-header: rgba(255, 255, 255, 0.92);
+
+  /* Deep navy ink */
+  --text-primary: #04060d;
+  --text-secondary: #2a3441;
+  --text-muted: #525f6d;
+
+  /* Deepened logo cyan for WCAG AA+ contrast on pure white */
+  --accent: #006e7d;
+  --accent-hover: #005561;
+  --accent-ink: #ffffff;
+  --accent-subtle: rgba(0, 110, 125, 0.08);
+
+  /* Crisp visible borders against pure white */
+  --border-subtle: rgba(4, 6, 13, 0.15);
+  --border-card: rgba(4, 6, 13, 0.18);
+  --border-btn: rgba(4, 6, 13, 0.26);
+  --border-strong: rgba(0, 110, 125, 0.58);
+  --border-hairline: rgba(4, 6, 13, 0.1);
+
+  /* Photography & panel depth */
+  --media-scrim: rgba(4, 6, 13, 0.42);
+  --media-bg: #eef1f4;
+  --panel-shadow: 0 16px 38px -18px rgba(4, 6, 13, 0.14), 0 1px 2px rgba(4, 6, 13, 0.05);
+  --btn-shadow: 0 10px 22px -10px rgba(0, 110, 125, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --focus-ring: #006e7d;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  overflow-x: hidden;
+  transition:
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile studio card & button helpers */
+.studio-card {
+  border: 1px solid var(--border-card);
+  border-radius: 0.75rem;
+  box-shadow: var(--panel-shadow);
+  transition:
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-card:hover {
+  border-color: var(--border-strong);
+}
+
+.studio-btn-primary {
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  box-shadow: var(--btn-shadow);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.studio-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.studio-btn-secondary {
+  border: 1px solid var(--border-btn);
+  border-radius: 0.5rem;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+.studio-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Display typography helper */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* Consistent studio color grading across photography */
+.studio-grade {
+  filter: contrast(1.04) saturate(0.94);
+}
+
+[data-theme="light"] .studio-grade {
+  filter: contrast(1.03) saturate(0.96);
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Subtle selection styling */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Custom minimal desktop cursor: hide native cursor only when JS enables fine-pointer mode */
+@media (hover: hover) and (pointer: fine) {
+  html.pac-cursor-active,
+  html.pac-cursor-active a,
+  html.pac-cursor-active button,
+  html.pac-cursor-active [role="button"],
+  html.pac-cursor-active input,
+  html.pac-cursor-active select,
+  html.pac-cursor-active textarea {
+    cursor: none;
+  }
+}
+
+/* Dual-theme logo switching without hydration flash */
+.light-logo-img {
+  display: none;
+}
+[data-theme="light"] .dark-logo-img {
+  display: none;
+}
+[data-theme="light"] .light-logo-img {
+  display: block;
+}
+
+/* Scroll reveal utility (always visible by default so HMR/fast-scroll never hides content) */
+.reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reduced motion: disable smooth transitions and keyframe motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
