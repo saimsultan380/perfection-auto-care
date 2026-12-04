@@ -64,11 +64,11 @@ export function StudioShell() {
 
       <main id="main-content">
         <HeroSection onOpenBooking={() => setBookingOpen(true)} />
+        <WhyPacSection onOpenBooking={() => setBookingOpen(true)} />
         <ServicesSection
           onInspectService={(service) => setSelectedService(service)}
         />
         <SurfaceLabSection />
-        <WhyPacSection onOpenBooking={() => setBookingOpen(true)} />
         <ProcessSection />
         <WorkSection onOpenBooking={() => setBookingOpen(true)} />
         <TestimonialsSection />

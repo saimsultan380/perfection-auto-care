@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { siteContent } from "@/content/site";
 import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
+import { InstagramReelCard } from "@/components/InstagramReelCard";
 
 interface WhyPacSectionProps {
   onOpenBooking: () => void;
@@ -16,25 +16,7 @@ export function WhyPacSection({ onOpenBooking }: WhyPacSectionProps) {
         {/* Top Asymmetric Split: Studio Proof Image + Editorial Manifesto */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
-            <figure className="studio-card reveal-item bg-[var(--bg-surface)] p-3">
-              <div className="relative aspect-[5/4] w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--media-bg)]">
-                <Image
-                  src={siteContent.aboutSection.studioImage.src}
-                  alt={siteContent.aboutSection.studioImage.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="studio-grade object-cover object-[50%_46%] transition-transform duration-700 hover:scale-[1.02]"
-                />
-              </div>
-              <figcaption className="flex items-center justify-between gap-3 px-1.5 pt-3 text-xs">
-                <span className="font-semibold text-[var(--text-primary)]">
-                  {siteContent.aboutSection.studioImage.caption}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
-                  {siteContent.brand.shortArea}
-                </span>
-              </figcaption>
-            </figure>
+            <InstagramReelCard />
           </div>
 
           <div className="lg:col-span-6">

@@ -94,8 +94,8 @@ export const siteContent = {
       "Perfection Auto Care (PAC) is Islamabad's premier automotive protection and detailing studio in I-10/3. Specializing in Paint Protection Film (PPF), Ceramic Coating, Detailing, Color Wraps, and Window Tinting. Call 0322 5056398.",
   },
   nav: [
-    { label: "Services", href: "#services" },
     { label: "Why PAC", href: "#why-pac" },
+    { label: "Services", href: "#services" },
     { label: "Process", href: "#process" },
     { label: "Work", href: "#work" },
     { label: "Reviews", href: "#reviews" },
@@ -239,6 +239,7 @@ export const siteContent = {
       src: "/images/pac-mercedes-gwagon-ppf.jpg",
       alt: "Mercedes-Benz G-Wagon protected with FEYNLAB Premium Paint Protection Film at Perfection Auto Care Islamabad",
       caption: "Mercedes G-Wagon · FEYNLAB Premium PPF",
+      instagramReelUrl: "https://www.instagram.com/reel/Da26wWNK1ng/",
     },
     pillars: [
       {

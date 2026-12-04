@@ -21,13 +21,17 @@ export function StudioHeader({ onOpenBooking }: StudioHeaderProps) {
   const { resolvedTheme, toggleLightDark } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("services");
+  const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
     const sectionIds = siteContent.nav.map((item) => item.href.replace("#", ""));
 
     const handleScroll = () => {
       setScrolled(window.scrollY > 24);
+      if (window.scrollY < 180) {
+        setActiveId("");
+        return;
+      }
       const triggerY = window.scrollY + 140;
       for (const id of sectionIds) {
         const el = document.getElementById(id);
