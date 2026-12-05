@@ -170,22 +170,26 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <MagneticButton
-                onClick={onOpenBooking}
-                className="studio-btn-primary inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 bg-[var(--accent)] px-7 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent-ink)] hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] sm:w-auto cursor-pointer"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                <span>{siteContent.hero.primaryCta}</span>
-              </MagneticButton>
+            <div className="mt-8 flex flex-col items-stretch gap-3">
+              <div className="flex flex-row items-center gap-3">
+                <MagneticButton
+                  onClick={onOpenBooking}
+                  className="studio-btn-primary inline-flex min-h-[50px] flex-1 items-center justify-center gap-2.5 bg-[var(--accent)] px-7 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent-ink)] hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] cursor-pointer"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span className="hidden sm:inline">{siteContent.hero.primaryCta}</span>
+                  <span className="sm:hidden">Book Now</span>
+                </MagneticButton>
 
-              <a
-                href={siteContent.brand.phoneHref}
-                className="studio-btn-secondary inline-flex min-h-[50px] items-center justify-center gap-2.5 bg-[var(--bg-surface)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--text-primary)] hover:text-[var(--accent)]"
-              >
-                <PhoneIcon className="h-4 w-4 text-[var(--accent)]" />
-                <span>{siteContent.hero.secondaryCta}</span>
-              </a>
+                <a
+                  href={siteContent.brand.phoneHref}
+                  className="studio-btn-secondary inline-flex min-h-[50px] flex-1 items-center justify-center gap-2.5 bg-[var(--bg-surface)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--text-primary)] hover:text-[var(--accent)]"
+                >
+                  <PhoneIcon className="h-4 w-4 text-[var(--accent)]" />
+                  <span className="hidden sm:inline">{siteContent.hero.secondaryCta}</span>
+                  <span className="sm:hidden">Call Now</span>
+                </a>
+              </div>
 
               <a
                 href="#services"

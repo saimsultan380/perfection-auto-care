@@ -75,10 +75,9 @@ export const siteContent = {
     whatsappUrl:
       "https://wa.me/923225056398?text=Hello%20Perfection%20Auto%20Care,%20I%20would%20like%20to%20book%20an%20appointment%20for%20my%20vehicle.",
     hours: "Monday to Saturday, 10:00 AM to 8:00 PM",
-    mapUrl:
-      "https://maps.google.com/?q=Perfection+Auto+Care+Plot+No+214+I-10/3+Main+Service+Road+Islamabad",
+    mapUrl: "https://maps.app.goo.gl/AbAA6WmiStp5SnNM7",
     mapEmbedUrl:
-      "https://maps.google.com/maps?q=33.6520,73.0360&hl=en&z=15&output=embed",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3318.7899676547243!2d73.03398737549993!3d33.65198363774909!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df952e8c5a8aab%3A0x847c4de26e1ce25e!2sPerfection%20Auto%20Care!5e0!3m2!1sen!2s!4v1733479200000!5m2!1sen!2s",
     coordinates: {
       latitude: 33.652,
       longitude: 73.036,
@@ -91,7 +90,7 @@ export const siteContent = {
   seo: {
     title: "Perfection Auto Care (PAC) | PPF, Ceramic Coating & Detailing Islamabad",
     description:
-      "Perfection Auto Care (PAC) is Islamabad's premier automotive protection and detailing studio in I-10/3. Specializing in Paint Protection Film (PPF), Ceramic Coating, Detailing, Color Wraps, and Window Tinting. Call 0322 5056398.",
+      "Islamabad's premier automotive protection and detailing studio. Specializing in Paint Protection Film (PPF), Ceramic Coating, Detailing, Color Wraps, and Window Tinting. Call 0322 5056398.",
   },
   nav: [
     { label: "Why PAC", href: "#why-pac" },
@@ -102,17 +101,17 @@ export const siteContent = {
     { label: "Contact", href: "#contact" },
   ] satisfies NavItem[],
   hero: {
-    eyebrow: "I-10/3 Main Service Road, Islamabad",
+    eyebrow: "Islamabad's Premier Automotive Studio",
     headlineLine1: "PERFECTION",
     headlineLine2: "AUTO CARE",
     tagline: "Protect. Enhance. Drive Better.",
     supporting:
-      "Premium automotive protection, detailing and enhancement services at Plot No 214, I-10/3 Main Service Road Islamabad.",
+      "Premium automotive protection, detailing and enhancement services in Islamabad.",
     primaryCta: "Book Appointment",
     secondaryCta: "Call 0322 5056398",
     featuredImage: {
       src: "/images/pac-toyota-prado-ppf.jpg",
-      alt: "Toyota Prado after Paint Protection Film installation outside Perfection Auto Care studio in I-10/3 Islamabad",
+      alt: "Toyota Prado after Paint Protection Film installation outside Perfection Auto Care studio",
       vehicle: "Toyota Prado",
       service: "Paint Protection Film (PPF)",
     },
@@ -237,8 +236,9 @@ export const siteContent = {
     note: "Our focus is on professional workmanship, quality materials and customer satisfaction.",
     studioImage: {
       src: "/images/pac-mercedes-gwagon-ppf.jpg",
-      alt: "Mercedes-Benz G-Wagon protected with FEYNLAB Premium Paint Protection Film at Perfection Auto Care Islamabad",
-      caption: "Mercedes G-Wagon · FEYNLAB Premium PPF",
+      alt: "Mercedes-Benz G-Wagon 580 with FEYNLAB Premium PPF application at Perfection Auto Care",
+      caption: "Mercedes G-Wagon 580 got 𝗙𝗘𝗬𝗡𝗟𝗔𝗕® 𝗣𝗥𝗘𝗠𝗜𝗨𝗠 𝗣𝗣𝗙 𝗮𝗽𝗽𝗹𝗶𝗰𝗮𝘁𝗶𝗼𝗻 by Perfection Auto Care",
+      videoSrc: "/videos/pac-mercedes-gwagon-reel.mp4",
       instagramReelUrl: "https://www.instagram.com/reel/Da26wWNK1ng/",
     },
     pillars: [
@@ -250,7 +250,7 @@ export const siteContent = {
       {
         number: "02",
         title: "Professional Workmanship",
-        desc: "Dedicated detailing facility in I-10/3 Islamabad staffed by technicians focused on clean surface prep.",
+        desc: "Dedicated detailing facility staffed by technicians focused on clean surface prep.",
       },
       {
         number: "03",
@@ -270,7 +270,7 @@ export const siteContent = {
     eyebrow: "Studio Workflow",
     title: "How every finish is built.",
     subtitle:
-      "Each vehicle moves through four controlled stages inside our I-10/3 detailing bay before handover.",
+      "Each vehicle moves through four controlled stages inside our detailing bay before handover.",
     steps: [
       {
         step: "01",
@@ -324,21 +324,21 @@ export const siteContent = {
   },
   workSection: {
     eyebrow: "Studio Archive",
-    title: "Vehicles finished in I-10/3.",
+    title: "Vehicles finished at our studio.",
     subtitle:
-      "Authentic photographs and studio walkaround captured outside Perfection Auto Care, Plot No 214, I-10/3 Main Service Road Islamabad.",
+      "Authentic photographs and studio walkarounds captured at Perfection Auto Care.",
     featuredReel: {
       badge: "Studio Walkaround • Silent Reel",
       title: "Toyota Prado PPF & Detailing Walkaround",
       description:
-        "Completed Paint Protection Film installation and gloss finishing on a Toyota Land Cruiser Prado outside our I-10/3 Islamabad bay.",
+        "Completed Paint Protection Film installation and gloss finishing on a Toyota Land Cruiser Prado.",
       videoSrc: "/videos/pac-toyota-prado-walkaround.mp4",
       posterSrc: "/images/pac-toyota-prado-ppf.jpg",
       highlights: [
         "Self-healing TPU film",
         "Hydrophobic mirror gloss",
         "Clean edge wrapping",
-        "I-10/3 studio verified",
+        "Studio verified",
       ],
     },
     gallery: [
@@ -350,7 +350,7 @@ export const siteContent = {
         image: "/images/pac-mg-hs-ceramic-coating.jpg",
         vehicle: "MG HS Luxury SUV",
         description:
-          "Deep black mirror finish after paint correction and multi-layer ceramic coating at Perfection Auto Care, Plot No 214, I-10/3 Main Service Road Islamabad.",
+          "Deep black mirror finish after paint correction and multi-layer ceramic coating at Perfection Auto Care.",
         tags: ["Ceramic 9H", "Paint Correction", "Client Feature"],
       },
       {
@@ -439,7 +439,7 @@ export const siteContent = {
     eyebrow: "Studio Location & Booking",
     title: "Your vehicle deserves perfection.",
     subtitle:
-      "Visit Plot No 214, I-10/3 Main Service Road Islamabad or send your vehicle details directly to our WhatsApp desk.",
+      "Visit our studio in I-10/3 Islamabad or send your vehicle details directly to our WhatsApp desk.",
     formServiceOptions: [
       "Paint Protection Film (PPF)",
       "Ceramic Coating",

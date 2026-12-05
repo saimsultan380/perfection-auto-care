@@ -205,7 +205,7 @@ export function TestimonialsSection() {
                         </div>
 
                         <p className="mt-5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                          Visited our I-10/3 studio for PPF, ceramic coating, or detailing? Find our location on Google Maps or message our team directly.
+                          Visited our studio for PPF, ceramic coating, or detailing? Find our location on Google Maps or message our team directly.
                         </p>
                       </div>
 

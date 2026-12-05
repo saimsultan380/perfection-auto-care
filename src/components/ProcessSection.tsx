@@ -158,7 +158,7 @@ export function ProcessSection() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
-                  <span>I-10/3 BAY</span>
+                  <span>STUDIO BAY</span>
                   <span className={isCurrent ? "text-[var(--accent)] font-semibold" : ""}>
                     {isCurrent ? "ACTIVE" : `0${idx + 1} / 0${steps.length}`}
                   </span>

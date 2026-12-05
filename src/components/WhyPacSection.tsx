@@ -15,11 +15,11 @@ export function WhyPacSection({ onOpenBooking }: WhyPacSectionProps) {
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         {/* Top Asymmetric Split: Studio Proof Image + Editorial Manifesto */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-6">
+          <div className="order-2 lg:order-1 lg:col-span-6">
             <InstagramReelCard />
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="order-1 lg:order-2 lg:col-span-6">
             <div className="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
               <span className="inline-block h-px w-8 bg-[var(--accent)]" />
               <span>{siteContent.aboutSection.eyebrow}</span>
