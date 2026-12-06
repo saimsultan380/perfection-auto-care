@@ -37,7 +37,7 @@ export function InstagramReelCard() {
     <figure className="studio-card bg-[var(--bg-surface)] p-3">
       <div className="relative w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-black">
         {/* Video Player */}
-        <div className="relative aspect-[5/4] w-full overflow-hidden">
+        <div className="relative aspect-[4/5] sm:aspect-[5/4] w-full overflow-hidden">
           <video
             ref={videoRef}
             src={videoSrc}
